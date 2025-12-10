@@ -1,0 +1,56 @@
+2025-12-03 07:27:55 > ------------------------------------------------
+2025-12-03 07:27:55 > Menerima notifikasi baru dari Midtrans...
+2025-12-03 07:27:55 > Koneksi Database OK.
+2025-12-03 07:27:55 > Data JSON diterima: {"va_numbers":[{"va_number":"9888848141447386","bank":"bni"}],"transaction_time":"2025-12-03 13:27:56","transaction_status":"pending","transaction_id":"a3d8acd8-6bf5-4666-b8f4-977fea1a924c","status_message":"midtrans payment notification","status_code":"201","signature_key":"03915d5c3678d997f1e8d1668ccdfcdd9fd62015e8ffe76d0b9cd9e8f9ca22c610b8183a35df0006902c02618be33faf2a419adbec05aea8673956315b302226","payment_type":"bank_transfer","payment_amounts":[],"order_id":"ETNA-1764743271-633","merchant_id":"G371088481","gross_amount":"470000.00","fraud_status":"accept","expiry_time":"2025-12-04 13:27:56","customer_details":{"phone":"+628123478954","full_name":"Jarwo Soponyono","email":"JarwoSopo@gmail.com"},"currency":"IDR"}
+2025-12-03 07:27:55 > Order ID: ETNA-1764743271-633 | Status Midtrans: pending
+2025-12-03 07:27:55 > Metode Terdeteksi: BNI Virtual Account
+2025-12-03 07:27:55 > Status Baru untuk DB: pending
+2025-12-03 07:27:55 > SUKSES UPDATE DATABASE! Data tersimpan.
+2025-12-03 07:28:07 > ------------------------------------------------
+2025-12-03 07:28:07 > Menerima notifikasi baru dari Midtrans...
+2025-12-03 07:28:07 > Koneksi Database OK.
+2025-12-03 07:28:07 > Data JSON diterima: {"va_numbers":[{"va_number":"9888848141447386","bank":"bni"}],"transaction_time":"2025-12-03 13:27:56","transaction_status":"settlement","transaction_id":"a3d8acd8-6bf5-4666-b8f4-977fea1a924c","status_message":"midtrans payment notification","status_code":"200","signature_key":"347458612117bc6ff37d89f718d821db0c101e6d755d8ad4b97d7fca57fb4c174483ae4c13d1f2d596805bb00c852df6126e7b3328ddb7e4eac16a1c8dc73a70","settlement_time":"2025-12-03 13:28:09","payment_type":"bank_transfer","payment_amounts":[{"paid_at":"2025-12-03 13:28:09","amount":"470000.00"}],"order_id":"ETNA-1764743271-633","merchant_id":"G371088481","gross_amount":"470000.00","fraud_status":"accept","expiry_time":"2025-12-04 13:27:56","customer_details":{"phone":"+628123478954","full_name":"Jarwo Soponyono","email":"JarwoSopo@gmail.com"},"currency":"IDR"}
+2025-12-03 07:28:07 > Order ID: ETNA-1764743271-633 | Status Midtrans: settlement
+2025-12-03 07:28:07 > Metode Terdeteksi: BNI Virtual Account
+2025-12-03 07:28:07 > Status Baru untuk DB: paid
+2025-12-03 07:28:07 > SUKSES UPDATE DATABASE! Data tersimpan.
+2025-12-04 06:27:53 > ------------------------------------------------
+2025-12-04 06:27:53 > Menerima notifikasi baru dari Midtrans...
+2025-12-04 06:27:53 > Koneksi Database OK.
+2025-12-04 06:27:53 > Data JSON diterima: {"va_numbers":[{"va_number":"9888848141412600","bank":"bni"}],"transaction_time":"2025-12-03 12:20:12","transaction_status":"expire","transaction_id":"c98f555f-afd8-4414-b4cd-82c229d3c161","status_message":"midtrans payment notification","status_code":"202","signature_key":"f34c52ecc80cccd17a2331cd5bbae92a37ca81bb376a5fbe98dbb156a429beb44ca5512c9e3b5c46f88ffe50229478479b198d9d9bd300cd660d41204c45cd4a","payment_type":"bank_transfer","payment_amounts":[],"order_id":"ETNA-1764739186-811","merchant_id":"G371088481","gross_amount":"920000.00","fraud_status":"accept","expiry_time":"2025-12-04 12:20:11","customer_details":{"phone":"+628123478954","full_name":"Jarwo Soponyono","email":"JarwoSopo@gmail.com"},"currency":"IDR"}
+2025-12-04 06:27:53 > Order ID: ETNA-1764739186-811 | Status Midtrans: expire
+2025-12-04 06:27:53 > Metode Terdeteksi: BNI Virtual Account
+2025-12-04 06:27:53 > Status Baru untuk DB: expire
+2025-12-04 06:27:53 > SUKSES UPDATE DATABASE! Data tersimpan.
+2025-12-04 09:35:29 > ------------------------------------------------
+2025-12-04 09:35:29 > Menerima notifikasi baru dari Midtrans...
+2025-12-04 09:35:29 > Koneksi Database OK.
+2025-12-04 09:35:29 > Data JSON diterima: {"va_numbers":[{"va_number":"9888848148369264","bank":"bni"}],"transaction_time":"2025-12-04 15:35:29","transaction_status":"pending","transaction_id":"8a6af718-e8e8-4b33-af2c-31de1a78ff89","status_message":"midtrans payment notification","status_code":"201","signature_key":"2ce1d2a9924965fd5d1f6b5fa98b5241814f9afd0da0b0e4883311007eee14fbdc473e4ec9d7fffef8a2c24b57195fe6066155938a2a8ee924fc8c98cd8ff00a","payment_type":"bank_transfer","payment_amounts":[],"order_id":"ETNA-1764837322-481","merchant_id":"G371088481","gross_amount":"3520000.00","fraud_status":"accept","expiry_time":"2025-12-05 15:35:29","customer_details":{"phone":"+628123478954","full_name":"Jarwo Soponyono","email":"JarwoSopo@gmail.com"},"currency":"IDR"}
+2025-12-04 09:35:29 > Order ID: ETNA-1764837322-481 | Status Midtrans: pending
+2025-12-04 09:35:29 > Metode Terdeteksi: BNI Virtual Account
+2025-12-04 09:35:29 > Status Baru untuk DB: pending
+2025-12-04 09:35:29 > SUKSES UPDATE DATABASE! Data tersimpan.
+2025-12-04 09:35:46 > ------------------------------------------------
+2025-12-04 09:35:46 > Menerima notifikasi baru dari Midtrans...
+2025-12-04 09:35:46 > Koneksi Database OK.
+2025-12-04 09:35:46 > Data JSON diterima: {"va_numbers":[{"va_number":"9888848148369264","bank":"bni"}],"transaction_time":"2025-12-04 15:35:29","transaction_status":"settlement","transaction_id":"8a6af718-e8e8-4b33-af2c-31de1a78ff89","status_message":"midtrans payment notification","status_code":"200","signature_key":"921e92ea08c4f6df6125b6a7540ea1ba5104d3b0b70c1b78a19294bb049dbe68ce29a552d2eab48839a9a709cca7fe923c52a7c374a1fe7375941457991c863b","settlement_time":"2025-12-04 15:35:46","payment_type":"bank_transfer","payment_amounts":[{"paid_at":"2025-12-04 15:35:46","amount":"3520000.00"}],"order_id":"ETNA-1764837322-481","merchant_id":"G371088481","gross_amount":"3520000.00","fraud_status":"accept","expiry_time":"2025-12-05 15:35:29","customer_details":{"phone":"+628123478954","full_name":"Jarwo Soponyono","email":"JarwoSopo@gmail.com"},"currency":"IDR"}
+2025-12-04 09:35:46 > Order ID: ETNA-1764837322-481 | Status Midtrans: settlement
+2025-12-04 09:35:46 > Metode Terdeteksi: BNI Virtual Account
+2025-12-04 09:35:46 > Status Baru untuk DB: paid
+2025-12-04 09:35:46 > SUKSES UPDATE DATABASE! Data tersimpan.
+2025-12-09 04:24:36 > ------------------------------------------------
+2025-12-09 04:24:36 > Menerima notifikasi baru dari Midtrans...
+2025-12-09 04:24:36 > Koneksi Database OK.
+2025-12-09 04:24:36 > Data JSON diterima: {"va_numbers":[{"va_number":"9888848104925912","bank":"bni"}],"transaction_time":"2025-12-09 10:24:35","transaction_status":"pending","transaction_id":"12aede71-5e2d-4842-a536-866cee0a0d69","status_message":"midtrans payment notification","status_code":"201","signature_key":"556a28e4b3441e689bd8f347fb7240d80fe80142e63a09a91e3d1c6bd87a8ddfae70b64dfcf5aa352946bb9ebbb565f77187225025987b452b1fe4a309e8fe90","payment_type":"bank_transfer","payment_amounts":[],"order_id":"ORD-1765250658-727","merchant_id":"G371088481","gross_amount":"3520000.00","fraud_status":"accept","expiry_time":"2025-12-10 10:24:35","customer_details":{"full_name":"Jarwo Soponyono","email":"JarwoSopo@gmail.com"},"currency":"IDR"}
+2025-12-09 04:24:36 > Order ID: ORD-1765250658-727 | Status Midtrans: pending
+2025-12-09 04:24:36 > Metode Terdeteksi: BNI Virtual Account
+2025-12-09 04:24:36 > Status Baru untuk DB: pending
+2025-12-09 04:24:36 > SUKSES UPDATE DATABASE! Data tersimpan.
+2025-12-09 04:24:55 > ------------------------------------------------
+2025-12-09 04:24:55 > Menerima notifikasi baru dari Midtrans...
+2025-12-09 04:24:55 > Koneksi Database OK.
+2025-12-09 04:24:55 > Data JSON diterima: {"va_numbers":[{"va_number":"9888848104925912","bank":"bni"}],"transaction_time":"2025-12-09 10:24:35","transaction_status":"settlement","transaction_id":"12aede71-5e2d-4842-a536-866cee0a0d69","status_message":"midtrans payment notification","status_code":"200","signature_key":"fd2dc0c44d32c86e2301e37493d507fcf58727722126123e121996893c5b159a2d742e178202f3228c4cc98ba093b88ea91c3ea9e39cae730db23dc2d3ba40f8","settlement_time":"2025-12-09 10:24:54","payment_type":"bank_transfer","payment_amounts":[{"paid_at":"2025-12-09 10:24:54","amount":"3520000.00"}],"order_id":"ORD-1765250658-727","merchant_id":"G371088481","gross_amount":"3520000.00","fraud_status":"accept","expiry_time":"2025-12-10 10:24:35","customer_details":{"full_name":"Jarwo Soponyono","email":"JarwoSopo@gmail.com"},"currency":"IDR"}
+2025-12-09 04:24:55 > Order ID: ORD-1765250658-727 | Status Midtrans: settlement
+2025-12-09 04:24:55 > Metode Terdeteksi: BNI Virtual Account
+2025-12-09 04:24:55 > Status Baru untuk DB: paid
+2025-12-09 04:24:55 > SUKSES UPDATE DATABASE! Data tersimpan.

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Admin - Etnapraya</title>
+
+    <!-- Material Symbols Outlined -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" />
+
+    <style>
+        :root {
+            --sidebar-width: 200px;
+            --sidebar-collapsed: 64px;
+            --bg: #f5f5f5;
+            --sidebar-active: #b8927d;
+            --logout-color: #F04827;
+            --card-radius: 12px;
+            --card-padding: 24px;
+            --gap: 17px;
+            --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: #222;
+            display: flex;
+            align-items: stretch;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #fff;
+            border-right: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 16px;
+            transition: width 0.25s ease;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed);
+            padding: 18px 8px;
+        }
+
+        .toggle-btn {
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .toggle-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .menu li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.1s;
+        }
+
+        .menu li.active {
+            background: var(--sidebar-active);
+            color: #2b1f18;
+        }
+
+        .menu li:hover {
+            background: #eee;
+        }
+
+        .sidebar.collapsed .menu li {
+            justify-content: center;
+        }
+
+        .sidebar.collapsed .menu li span.label {
+            display: none;
+        }
+
+        .material-symbols-outlined {
+            font-size: 24px;
+            color: #222;
+        }
+
+        .sidebar.collapsed .material-symbols-outlined {
+            margin: 0;
+        }
+
+        /* Logout */
+        .logout-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .logout-btn {
+            width: 120px;
+            height: 40px;
+            background: var(--logout-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .sidebar.collapsed .logout-wrap {
+            display: none;
+        }
+
+        /* Main content */
+        .container {
+            flex: 1;
+            padding: 28px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            font-size: 24px;
+            color: #666;
+        }
+
+        .grid-row-1,
+        .grid-row-2 {
+            display: grid;
+            gap: var(--gap);
+        }
+
+        .grid-row-1 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-row-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            padding: var(--card-padding);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-wrap {
+            width: 56px;
+            height: 56px;
+            background: #f0e7e4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .icon-wrap .material-symbols-outlined {
+            font-size: 32px;
+            color: #2b1f18;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .big-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .detail-link {
+            font-size: 13px;
+            color: #007bff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-top">
+            <button id="toggleBtn" class="toggle-btn" title="Toggle sidebar">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke="#333" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <ul class="menu">
+                <li class="active">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="label">Dashboard</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="label">Transaksi</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined">category</span>
+                    <span class="label">Kategori Produk</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="label">Produk</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined">palette</span>
+                    <span class="label">Warna</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined">straighten</span>
+                    <span class="label">Ukuran</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="logout-wrap">
+            <button class="logout-btn" onclick="window.location.href='home.html'">
+                <span class="material-symbols-outlined">logout</span>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="page-title">
+            <h1>Dashboard Admin</h1>
+            <p>Halaman Khusus Untuk Dashboard Utama</p>
+        </div>
+
+        <div class="controls">
+            <div class="month-picker">
+                <label for="month">Pilih Bulan:</label>
+                <input id="month" type="month" />
+                <button id="applyMonth" class="btn-apply">Apply</button>
+            </div>
+
+            <!-- show current applied range if any -->
+            <div id="currentRange" style="margin-left:16px;color:#444;font-size:14px;">
+                <?php if($start && $end): ?>
+                Periode: <strong>
+                    <?php echo htmlspecialchars($start.' → '.$end); ?>
+                </strong>
+                <?php else: ?>
+                Periode: <strong>1 Bulan (default)</strong>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <!-- Row 1 (3 cards) -->
+        <div class="grid-row-1">
+            <div class="card">
+                <div class="icon-wrap">
+                    <span class="material-symbols-outlined">category</span>
+                </div>
+                <div class="content">
+                    <div class="big-number">4</div>
+                    <div class="label">Kategori Produk</div>
+                    <a href="#" class="detail-link">Lihat Detail ></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrap">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                </div>
+                <div class="content">
+                    <div class="big-number">9</div>
+                    <div class="label">Produk</div>
+                    <a href="#" class="detail-link">Lihat Detail ></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrap">
+                    <span class="material-symbols-outlined">palette</span>
+                </div>
+                <div class="content">
+                    <div class="big-number">24</div>
+                    <div class="label">Warna Produk</div>
+                    <a href="#" class="detail-link">Lihat Detail ></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="grid-row-2">
+            <div class="card">
+                <div class="icon-wrap">
+                    <span class="material-symbols-outlined">list_alt</span>
+                </div>
+                <div class="content">
+                    <div class="big-number">89</div>
+                    <div class="label">Total Pesanan</div>
+                    <a href="#" class="detail-link">Lihat Detail ></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrap">
+                    <span class="material-symbols-outlined">payments</span>
+                </div>
+                <div class="content">
+                    <div class="big-number">Rp 30.000.000</div>
+                    <div class="label">Total Pendapatan</div>
+                    <a href="#" class="detail-link">Lihat Detail ></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('toggleBtn');
+        toggleBtn.addEventListener('click', () => sidebar.classList.toggle('collapsed'));
+    </script>
+</body>
+
+</html>

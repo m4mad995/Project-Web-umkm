@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sidebar Styling</title>
+
+    <!-- 1. WAJIB: Link Icon & Font (Tanpa ini icon tidak muncul) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* 2. WAJIB: Definisi Variabel (Tanpa ini layout hancur) */
+        :root {
+            --sidebar-width: 250px; /* Lebar sidebar normal */
+            --sidebar-collapsed: 70px; /* Lebar sidebar saat nutup */
+            --bg: #f5f5f5;
+            --sidebar-active: #b8927d; /* Warna coklat tombol aktif */
+            --logout-color: #F04827;   /* Warna merah logout */
+            --font-sans: "Poppins", sans-serif;
+        }
+
+        /* Reset sederhana */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-sans); background: var(--bg); min-height: 100vh; display: flex; }
+
+        /* ---------------- Sidebar Styling ---------------- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #fff;
+            border-right: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 20px 16px;
+            transition: width .3s ease;
+            height: 100vh; /* Full height layar */
+            position: sticky;
+            top: 0;
+            flex-shrink: 0;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed);
+            padding: 18px 8px;
+        }
+
+        /* Bagian atas sidebar */
+        .sidebar-top {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            margin-bottom: 30px; /* Jarak ke menu */
+            transition: all 0.25s ease;
+        }
+
+        /* Toggle Button */
+        .toggle-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            order: 0; /* Posisi default di kiri */
+        }
+
+        .toggle-btn .material-symbols-outlined {
+            font-size: 26px;
+            color: #333;
+        }
+
+        /* Brand (logo) */
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 50px;
+            overflow: hidden;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Ganti src ini dengan gambar kamu, atau pakai placeholder */
+        .brand img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- Mode Collapsed (Mengecil) --- */
+        .sidebar.collapsed .sidebar-top {
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar.collapsed .brand {
+            width: 40px;
+            height: 40px;
+            order: 0; /* Logo pindah ke atas saat kecil */
+        }
+
+        .sidebar.collapsed .toggle-btn {
+            order: 1; /* Tombol pindah ke bawah logo saat kecil */
+        }
+
+        /* Menu List */
+        .menu {
+            list-style: none;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #555;
+            text-decoration: none;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            transition: background 0.3s ease, color 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .menu li a:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        /* State Active */
+        .menu li.active a {
+            background: var(--sidebar-active);
+            color: #fff; /* Teks putih agar kontras dengan coklat */
+        }
+
+        .menu li .material-symbols-outlined {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        /* Hide Label text when collapsed */
+        .menu .label {
+            white-space: nowrap;
+            opacity: 1;
+            transition: opacity 0.2s;
+        }
+
+        .sidebar.collapsed .menu .label {
+            display: none;
+            opacity: 0;
+        }
+
+        .sidebar.collapsed .menu li a {
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        /* Logout Section */
+        .logout-wrap {
+            margin-top: auto; /* Dorong ke bawah */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            position: relative;
+            width: 100%;
+            padding: 12px;
+            background: var(--logout-color);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .logout-btn .logout-icon {
+            font-size: 20px;
+            transform: scaleX(-1); /* Flip icon */
+        }
+
+        .logout-btn .logout-text {
+            margin-left: 8px;
+        }
+
+        .sidebar.collapsed .logout-btn {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border-radius: 50%; /* Bulat saat kecil */
+        }
+
+        .sidebar.collapsed .logout-text {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Component -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <!-- Toggle Button -->
+            <button class="toggle-btn" id="toggle-sidebar">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <!-- Logo -->
+            <div class="brand">
+                <!-- Ganti src dengan path gambar logo kamu yang benar -->
+                <img src="https://via.placeholder.com/150?text=LOGO" alt="Logo" />
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li>
+                <a href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="label">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="label">Transaksi</span>
+                </a>
+            </li>
+            <!-- Class active untuk menandai halaman ini -->
+            <li class="active">
+                <a href="#">
+                    <span class="material-symbols-outlined">category</span>
+                    <span class="label">Kategori</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="label">Produk</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="material-symbols-outlined">palette</span>
+                    <span class="label">Warna</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="logout-wrap">
+            <a href="#" class="logout-btn" onclick="alert('Ini tombol logout')">
+                <span class="material-symbols-outlined logout-icon">logout</span>
+                <span class="logout-text">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Konten Dummy (Hanya untuk visualisasi layout) -->
+    <div style="padding: 40px; flex: 1;">
+        <h1>Judul Halaman</h1>
+        <p>Ini adalah area konten utama. Coba klik tombol menu di pojok kiri atas sidebar.</p>
+    </div>
+
+    <!-- 3. WAJIB: Script Toggle Sidebar -->
+    <script>
+        // Saya hapus kode Tab Button yang bikin error
+        // Sisakan hanya fungsi Sidebar Toggle ini:
+        document.getElementById('toggle-sidebar').addEventListener('click', function () {
+            document.querySelector('.sidebar').classList.toggle('collapsed');
+        });
+    </script>
+
+</body>
+</html>
